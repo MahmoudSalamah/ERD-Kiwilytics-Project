@@ -1,0 +1,126 @@
+Table categories {
+  category_id integer [primary key]
+  category_name varchar
+  description text
+}
+
+Table customers {
+  customer_id integer [primary key]
+  customer_name varchar
+  phone varchar
+  address varchar
+  country varchar
+  region varchar
+}
+
+Table employees {
+  employee_id integer [primary key]
+  employee_name varchar
+  employees_address varchar
+  birth_date date
+  marital_status varchar(50)
+  hire_date date
+  phone varchar(50)
+}
+
+Table suppliers {
+  supplier_id integer [primary key]
+  company_name varchar
+  address varchar
+  city varchar(50)
+  postal_code varchar
+  country varchar
+  phone varchar(30)
+}
+
+Table shippers {
+  shipper_id integer [primary key]
+  company_name varchar
+  phone varchar(30)
+}
+
+Table products {
+  product_id integer [primary key]
+  product_name varchar
+  supplier_id integer [not null]
+  category_id integer [not null]
+  unit_price decimal
+}
+
+Table orders {
+  order_id integer [primary key]
+  customer_id integer [not null]
+  employee_id integer [not null]
+  order_date date
+  ship_date date
+  shipper_id integer [not null]
+  ship_address varchar
+  ship_city varchar
+  ship_country varchar
+  ship_postalcode varchar
+}
+
+Table order_details {
+  order_id integer [primary key]
+  product_id integer [primary key]
+  unit_price decimal
+  quantity integer
+  discount float
+}
+
+/* Product relationships */
+Ref: products.supplier_id > suppliers.supplier_id
+Ref: products.category_id > categories.category_id
+
+/* Order relationships */
+Ref: orders.customer_id > customers.customer_id
+Ref: orders.employee_id > employees.employee_id
+Ref: orders.shipper_id > shippers.shipper_id
+
+/* Order-item relationships */
+Ref: order_details.order_id > orders.order_id
+Ref: order_details.product_id > products.product_id
+
+
+Records categories(category_id, category_name, description) {
+  1, 'Beverages', 'Soft drinks, coffee, tea, and juices'
+  2, 'Food', 'Prepared and packaged food products'
+}
+
+Records customers(customer_id, customer_name, phone, address, country, region) {
+  1, 'Ahmed Hassan', '+20-100-555-0301', 'Nasr City', 'Egypt', 'Cairo'
+  2, 'Sara Mohamed', '+20-100-555-0302', 'Dokki', 'Egypt', 'Giza'
+}
+
+Records employees(employee_id, employee_name, employees_address, birth_date, marital_status, hire_date, phone) {
+  1, 'Mona Ali', 'Maadi, Cairo', '1990-05-12', 'Single', '2024-01-15', '+20-100-555-0401'
+  2, 'Omar Khaled', 'Heliopolis, Cairo', '1988-11-20', 'Married', '2025-03-10', '+20-100-555-0402'
+}
+
+Records suppliers(supplier_id, company_name, address, city, postal_code, country, phone) {
+  1, 'Fresh Foods Ltd', 'Industrial Zone, Building 10', 'Cairo', '11511', 'Egypt', '+20-100-555-0101'
+  2, 'Global Beverages', 'Smart Village, Building 5', 'Giza', '12588', 'Egypt', '+20-100-555-0102'
+}
+
+Records shippers(shipper_id, company_name, phone) {
+  1, 'Fast Delivery', '+20-100-555-0201'
+  2, 'Express Shipping', '+20-100-555-0202'
+}
+
+Records products(product_id, product_name, supplier_id, category_id, unit_price) {
+  1, 'Orange Juice 1L', 2, 1, 45.00
+  2, 'Chocolate Biscuits', 1, 2, 30.00
+  3, 'Green Tea Box', 2, 1, 75.00
+}
+
+Records orders(order_id, customer_id, employee_id, order_date, ship_date, shipper_id, ship_address, ship_city, ship_country, ship_postalcode) {
+  1001, 1, 1, '2026-07-20', '2026-07-21', 1, '15 Abbas El Akkad Street', 'Cairo', 'Egypt', '11765'
+  1002, 2, 2, '2026-07-22', '2026-07-23', 2, '20 Tahrir Street', 'Giza', 'Egypt', '12611'
+}
+
+Records order_details(order_id, product_id, unit_price, quantity, discount) {
+  1001, 1, 45.00, 2, 0.00
+  1001, 2, 30.00, 1, 0.10
+  1002, 2, 30.00, 3, 0.00
+  1002, 3, 75.00, 1, 0.00
+}
